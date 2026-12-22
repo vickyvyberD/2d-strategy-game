@@ -576,17 +576,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             generateBasicSounds();
         });
         
-        // Start game loop
-        function gameLoop() {
-            game.render();
-            requestAnimationFrame(gameLoop);
-        }
-        
-        // Initial render
+        // Initial render. After this, every click, purchase and turn change redraws the board itself
         game.render();
-        
-        // Start game loop
-        gameLoop();
         
         // Log initial game state
         console.log('Game initialized with units:', game.units);
