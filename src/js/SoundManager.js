@@ -185,6 +185,10 @@ export class CommentarySystem {
         this.addMessage(`${unitType} unit was destroyed!`, true);
     }
 
+    announceVictory(color) {
+        this.addMessage(`${color} player wins!`);
+    }
+
     announceUnitPurchase(unitType, player) {
         const playerColor = player === 1 ? 'Blue' : 'Red';
         this.addMessage(`${playerColor} player purchased a new ${unitType} unit`);
