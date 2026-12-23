@@ -3,9 +3,12 @@ const fs = require('fs');
 const path = require('path');
 
 const server = http.createServer((req, res) => {
-    let filePath = '.' + req.url;
-    if (filePath === './') {
-        filePath = './menu.html';
+    // Work out the real path first, then check it: an address with ../ in it can lead out of this folder
+    const filePath = path.join(__dirname, req.url === '/' ? 'menu.html' : req.url);
+    if (!filePath.startsWith(__dirname + path.sep)) {
+        res.writeHead(404);
+        res.end('File not found');
+        return;
     }
 
     const extname = path.extname(filePath);
