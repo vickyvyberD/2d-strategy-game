@@ -41,6 +41,7 @@ class Game {
         this.currentPlayer = 1;
         this.selectedUnit = null;
         this.turn = 1;
+        this.gameOver = false;
         this.units = [];
         this.grid = [];
         
@@ -167,6 +168,8 @@ class Game {
     }
 
     handleClick(event) {
+        if (this.gameOver) return;
+
         // Get canvas position relative to viewport
         const rect = this.canvas.getBoundingClientRect();
         
@@ -326,7 +329,7 @@ class Game {
             this.commentarySystem.announceVictory(color);
             
             // Disable further game interactions
-            this.canvas.removeEventListener('click', this.handleClick);
+            this.gameOver = true;
             document.getElementById('endTurn').disabled = true;
         }
     }
